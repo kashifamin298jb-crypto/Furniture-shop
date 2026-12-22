@@ -2,6 +2,32 @@ import { useEffect, useState } from "react";
 import api from "../../api/axios";
 import { Link } from "react-router-dom";
 
+function CustomerDetails({ order }) {
+  const address = order.shippingAddress || {};
+  const phone = address.phone || order.guestPhone;
+  const email = address.email || order.guestEmail || order.user?.email;
+  const location = [address.street, address.city].filter(Boolean).join(", ");
+
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 bg-cream rounded-lg p-4 mb-4 text-sm break-words">
+      <div className="min-w-0 space-y-1">
+        <h2 className="font-semibold">Ordered by</h2>
+        <p>{order.user?.name || address.fullName || "Name unavailable"}</p>
+        {order.user?.email && order.user.email !== email && (
+          <p>Account email: {order.user.email}</p>
+        )}
+        <p>Phone: {phone || "Not provided"}</p>
+        <p>Email: {email || "Not provided"}</p>
+      </div>
+      <div className="min-w-0 space-y-1">
+        <h2 className="font-semibold">Ship to</h2>
+        <p>{address.fullName || "Recipient unavailable"}</p>
+        <p>{location || "Address unavailable"}</p>
+      </div>
+    </div>
+  );
+}
+
 export default function AdminOrders() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -65,10 +91,9 @@ export default function AdminOrders() {
                       {new Date(order.createdAt).toLocaleString()}
                     </p>
                   </div>
-                  <div className="text-sm text-gray-500">
-                    👤 {order.user?.name} ({order.user?.email})
-                  </div>
                 </div>
+
+                <CustomerDetails order={order} />
 
                 <div className="space-y-1 border-t border-b border-gray-100 py-3 text-sm">
                   {order.items.map((item, i) => (

@@ -9,8 +9,13 @@ const {
 const { protect } = require("../middleware/authMiddleware");
 const { adminOnly } = require("../middleware/adminMiddleware");
 
-// User routes (logged-in)
-router.post("/", createOrder);
+// Link signed-in customers while keeping guest checkout available.
+function optionalAuth(req, res, next) {
+  if (!req.headers.authorization) return next();
+  return protect(req, res, next);
+}
+
+router.post("/", optionalAuth, createOrder);
 router.get("/my", protect, getMyOrders);
 
 // Admin routes
