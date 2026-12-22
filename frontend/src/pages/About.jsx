@@ -1,0 +1,87 @@
+import { Link } from "react-router-dom";
+
+export default function About() {
+  const values = [
+    { icon: "✨", title: "Quality Craftsmanship", desc: "Every piece is handcrafted by skilled artisans with attention to detail." },
+    { icon: "🌿", title: "Sustainable Materials", desc: "We use responsibly sourced wood and eco-friendly fabrics." },
+    { icon: "🤝", title: "Customer First", desc: "Your satisfaction is our priority — from browsing to delivery." },
+  ];
+
+  return (
+    <div className="bg-cream min-h-screen">
+      {/* Hero */}
+      <section className="bg-primary text-white py-20">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <p className="text-accent uppercase tracking-widest text-sm mb-4">Our Story</p>
+          <h1 className="font-heading text-4xl md:text-5xl mb-6">About Us</h1>
+          <p className="text-gray-300 text-lg max-w-2xl mx-auto">
+            FurnitureShop is dedicated to bringing timeless elegance and comfort into every home.
+          </p>
+        </div>
+      </section>
+
+      {/* Story */}
+      <section className="py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 gap-10 items-center">
+            <div>
+              <p className="text-accent uppercase tracking-widest text-sm mb-2">Since 2020</p>
+              <h2 className="font-heading text-3xl md:text-4xl mb-6">
+                Crafting <span className="text-accent">Beautiful</span> Spaces
+              </h2>
+              <p className="text-gray-600 leading-relaxed mb-4">
+                We started with a simple mission: to make premium furniture accessible to everyone. Today, we work with local artisans and designers to create pieces that are not just furniture, but statements of style.
+              </p>
+              <p className="text-gray-600 leading-relaxed">
+                From classic sofas to bespoke bridal sets, every item is crafted with care, using the finest materials and sustainable practices.
+              </p>
+            </div>
+            <div>
+              <img
+                src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800"
+                alt="Our workshop"
+                className="rounded-2xl shadow-xl w-full"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Values */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="font-heading text-3xl md:text-4xl text-center mb-12">
+            Our <span className="text-accent">Values</span>
+          </h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            {values.map((v, i) => (
+              <div key={i} className="text-center p-6 rounded-xl hover:shadow-lg transition">
+                <div className="text-4xl mb-4">{v.icon}</div>
+                <h3 className="font-heading text-xl mb-2">{v.title}</h3>
+                <p className="text-gray-500 text-sm">{v.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-16 bg-primary text-white text-center">
+        <div className="max-w-2xl mx-auto px-4">
+          <h2 className="font-heading text-3xl md:text-4xl mb-4">
+            Visit Our <span className="text-accent">Showroom</span>
+          </h2>
+          <p className="text-gray-300 mb-8">
+            Experience our collection in person or browse online.
+          </p>
+          <Link
+            to="/shop"
+            className="inline-block bg-accent text-primary px-8 py-3 rounded-full font-medium hover:bg-accent-light transition"
+          >
+            Shop Now
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+}

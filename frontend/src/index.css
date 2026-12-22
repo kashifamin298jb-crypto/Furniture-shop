@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --font-body: "Inter", sans-serif;
+  --font-heading: "Playfair Display", serif;
+
+  --color-primary: #1a1a1a;
+  --color-primary-light: #2d2d2d;
+  --color-accent: #c9a962;
+  --color-accent-light: #e0c889;
+  --color-cream: #faf8f5;
+}
+
+@layer base {
+  body {
+    @apply font-body text-primary bg-cream;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #c9a962;
+  border-radius: 4px;
+}

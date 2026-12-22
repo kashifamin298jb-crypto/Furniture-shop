@@ -1,0 +1,158 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import api from "../../api/axios";
+import AdminProductForm from "./AdminProductForm";
+
+export default function AdminDashboard() {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [editingProduct, setEditingProduct] = useState(null);
+
+  const fetchProducts = async () => {
+    const res = await api.get("/products?limit=100");
+    setProducts(res.data.products || []);
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    fetchProducts();
+  }, []);
+
+  const handleDelete = async (id) => {
+    if (!window.confirm("Product delete karein?")) return;
+    try {
+      await api.delete(`/products/${id}`);
+      fetchProducts();
+    } catch (err) {
+      alert(err.response?.data?.error || "Delete failed");
+    }
+  };
+
+  const handleSaved = () => {
+    setEditingProduct(null);
+    fetchProducts();
+  };
+
+  return (
+    <div className="bg-cream min-h-screen py-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+          <div>
+            <p className="text-accent uppercase tracking-widest text-sm">Admin Panel</p>
+            <h1 className="font-heading text-3xl md:text-4xl">Dashboard</h1>
+          </div>
+          <Link
+            to="/admin/orders"
+            className="bg-primary text-white px-5 py-2 rounded-full text-sm hover:bg-primary-light transition"
+          >
+            📦 View All Orders
+          </Link>
+        </div>
+
+        {/* Stats Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+          <div className="bg-white rounded-xl p-6 shadow-sm">
+            <p className="text-gray-500 text-sm">Total Products</p>
+            <p className="font-heading text-3xl mt-1">{products.length}</p>
+          </div>
+          <div className="bg-white rounded-xl p-6 shadow-sm">
+            <p className="text-gray-500 text-sm">In Stock</p>
+            <p className="font-heading text-3xl mt-1 text-green-600">
+              {products.filter((p) => p.stock > 0).length}
+            </p>
+          </div>
+          <div className="bg-white rounded-xl p-6 shadow-sm">
+            <p className="text-gray-500 text-sm">Out of Stock</p>
+            <p className="font-heading text-3xl mt-1 text-red-500">
+              {products.filter((p) => p.stock === 0).length}
+            </p>
+          </div>
+        </div>
+
+        {/* Form */}
+        <AdminProductForm
+          editingProduct={editingProduct}
+          onSaved={handleSaved}
+          onCancel={() => setEditingProduct(null)}
+        />
+
+        {/* Products Table */}
+        <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+          <div className="p-6 border-b border-gray-100">
+            <h2 className="font-heading text-xl">Products ({products.length})</h2>
+          </div>
+          {loading ? (
+            <p className="p-6 text-gray-500">Loading...</p>
+          ) : products.length === 0 ? (
+            <p className="p-6 text-gray-500">Koi product nahi hai.</p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead className="bg-gray-50 text-left text-xs uppercase tracking-wider text-gray-500">
+                  <tr>
+                    <th className="px-6 py-3">Image</th>
+                    <th className="px-6 py-3">Name</th>
+                    <th className="px-6 py-3">Category</th>
+                    <th className="px-6 py-3">Price</th>
+                    <th className="px-6 py-3">Stock</th>
+                    <th className="px-6 py-3">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {products.map((p) => (
+                    <tr key={p._id} className="hover:bg-gray-50">
+                      <td className="px-6 py-4">
+                        {p.images?.[0] ? (
+                          <img
+                            src={p.images[0]}
+                            alt={p.name}
+                            className="w-14 h-14 object-cover rounded-lg"
+                          />
+                        ) : (
+                          <div className="w-14 h-14 bg-gray-100 rounded-lg flex items-center justify-center text-xs text-gray-400">
+                            No img
+                          </div>
+                        )}
+                      </td>
+                      <td className="px-6 py-4 font-medium">{p.name}</td>
+                      <td className="px-6 py-4 text-sm text-gray-500">{p.category}</td>
+                      <td className="px-6 py-4 font-medium text-accent">Rs. {p.price}</td>
+                      <td className="px-6 py-4">
+                        <span
+                          className={`text-xs px-2 py-1 rounded-full ${
+                            p.stock > 0
+                              ? "bg-green-100 text-green-700"
+                              : "bg-red-100 text-red-700"
+                          }`}
+                        >
+                          {p.stock > 0 ? `${p.stock} in stock` : "Out of stock"}
+                        </span>
+                      </td>
+                      <td className="px-6 py-4">
+                        <div className="flex gap-2">
+                          <button
+                            onClick={() => setEditingProduct(p)}
+                            className="text-xs px-3 py-1 rounded-full border border-gray-300 hover:border-accent hover:text-accent transition"
+                          >
+                            Edit
+                          </button>
+                          <button
+                            onClick={() => handleDelete(p._id)}
+                            className="text-xs px-3 py-1 rounded-full border border-red-300 text-red-500 hover:bg-red-50 transition"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
