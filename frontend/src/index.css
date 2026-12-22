@@ -34,3 +34,12 @@ html {
   background: #c9a962;
   border-radius: 4px;
 }
+@keyframes hero-enter {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes hero-exit {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}

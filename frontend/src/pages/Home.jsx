@@ -1,3 +1,4 @@
+import HeroSlider from "../components/HeroSlider";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../api/axios";
@@ -32,8 +33,8 @@ export default function Home() {
     <div>
       {/* HERO SECTION */}
       <section className="relative bg-primary text-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
-          <div className="grid md:grid-cols-2 gap-10 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-32">
+          <div className="md:w-1/2 md:pr-10">
             <div>
               <p className="text-accent uppercase tracking-widest text-sm mb-4">
                 Premium Furniture Collection
@@ -44,7 +45,7 @@ export default function Home() {
               <p className="text-gray-300 text-lg mb-8 max-w-lg">
                 Discover timeless furniture pieces that bring warmth and style to your home. Handcrafted with premium materials.
               </p>
-              <div className="flex gap-4">
+              <div className="flex flex-wrap gap-4">
                 <Link
                   to="/shop"
                   className="bg-accent text-primary px-8 py-3 rounded-full font-medium hover:bg-accent-light transition"
@@ -59,15 +60,9 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-            <div className="relative">
-              <img
-                src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800"
-                alt="Modern Sofa"
-                className="rounded-2xl shadow-2xl w-full"
-              />
-            </div>
           </div>
         </div>
+        <HeroSlider />
       </section>
 
       {/* CATEGORIES */}
