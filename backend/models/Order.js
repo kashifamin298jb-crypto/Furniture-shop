@@ -7,6 +7,7 @@ const orderSchema = new mongoose.Schema(
       ref: "User",
       required: false,   // ← optional (guest checkout ke liye)
     },
+    trackingHash: { type: String, select: false },
     guestEmail: {
       type: String,
       default: "",

@@ -18,6 +18,7 @@ import MyOrders from "./pages/MyOrders";
 import AdminOrders from "./pages/admin/AdminOrders";
 import Toast from "./components/Toast";
 import CartDrawer from "./components/CartDrawer";
+import Assistant from "./components/Assistant";
 import Footer from "./components/Footer";
 
 function App() {
@@ -63,7 +64,8 @@ function App() {
           }
         />
       </Routes>
-        <Footer /> 
+      <Assistant />
+      <Footer />
     </AuthProvider>
   );
 }

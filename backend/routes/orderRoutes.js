@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const {
   createOrder,
+  guestStatus,
   getMyOrders,
   getAllOrders,
   updateOrderStatus,
@@ -16,6 +17,7 @@ function optionalAuth(req, res, next) {
 }
 
 router.post("/", optionalAuth, createOrder);
+router.post("/guest-status", guestStatus);
 router.get("/my", protect, getMyOrders);
 
 // Admin routes

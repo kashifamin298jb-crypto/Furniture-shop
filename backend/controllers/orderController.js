@@ -1,3 +1,5 @@
+const { randomBytes, createHash } = require("node:crypto");
+const trackingHash = token => createHash("sha256").update(token).digest("hex");
 const Order = require("../models/Order");
 const Product = require("../models/Product");
 const { sendOrderNotificationToAdmin, sendOrderConfirmationToCustomer } = require("../utils/sendOrderEmail");
@@ -39,7 +41,9 @@ exports.createOrder = async (req, res) => {
 
     const userId = req.user?._id || null;
 
+    const trackingToken = userId ? null : randomBytes(32).toString("hex");
     const order = await Order.create({
+      trackingHash: trackingToken ? trackingHash(trackingToken) : undefined,
       user: userId,
       guestEmail: guestEmail || shippingAddress.email || "",
       guestPhone: guestPhone || shippingAddress.phone || "",
@@ -54,9 +58,29 @@ exports.createOrder = async (req, res) => {
   await sendOrderNotificationToAdmin(order);
 await sendOrderConfirmationToCustomer(order);
 
-    res.status(201).json(order);
+    const receipt = order.toObject();
+    delete receipt.trackingHash;
+    res.status(201).json({ ...receipt, trackingToken });
   } catch (err) {
     res.status(500).json({ error: err.message });
+  }
+};
+
+// Guest receipts grant access to status only. Never look up by short order ID.
+exports.guestStatus = async (req, res) => {
+  res.set("Cache-Control", "no-store");
+  const tokens = req.body?.tokens;
+  if (!Array.isArray(tokens) || !tokens.length || tokens.length > 20 ||
+      !tokens.every(t => typeof t === "string" && /^[a-f0-9]{64}$/.test(t))) {
+    return res.status(400).json({ error: "Invalid receipts" });
+  }
+  try {
+    const orders = await Order.find({
+      user: null, trackingHash: { $in: tokens.map(trackingHash) },
+    }).select("orderStatus paymentStatus createdAt").sort({ createdAt: -1 });
+    res.json(orders);
+  } catch {
+    res.status(500).json({ error: "Status unavailable" });
   }
 };
 

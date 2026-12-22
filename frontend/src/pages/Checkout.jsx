@@ -57,6 +57,16 @@ export default function Checkout() {
       guestPhone: form.phone,
     });
 
+    if (res.data.trackingToken) {
+      try {
+        const receipts = JSON.parse(localStorage.getItem("guestReceipts") || "[]");
+        localStorage.setItem("guestReceipts", JSON.stringify([res.data.trackingToken, ...receipts].slice(0, 20)));
+        res.data.guestTrackingSaved = true;
+      } catch {
+        // Storage restrictions must not turn a completed purchase into a retry.
+      }
+      delete res.data.trackingToken;
+    }
     clearCart();
     showToast("Order place ho gaya! 🎉", "success");
     navigate("/order-success", { state: { order: res.data } });   // ← order data ke saath

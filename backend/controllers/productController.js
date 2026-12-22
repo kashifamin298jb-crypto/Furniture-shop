@@ -23,6 +23,11 @@ exports.getProducts = async (req, res) => {
       filter.category = req.query.category;
     }
 
+    if (req.query.inStock === "true") filter.stock = { $gt: 0 };
+    if (req.query.maxPrice && Number.isFinite(Number(req.query.maxPrice))) {
+      filter.price = { $lte: Number(req.query.maxPrice) };
+    }
+
     const [products, total] = await Promise.all([
       Product.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit),
       Product.countDocuments(filter),
