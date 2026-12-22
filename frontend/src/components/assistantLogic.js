@@ -1,4 +1,8 @@
 const categories = [
+  [/school|skool|classroom|madrasa/i, "School Furniture"],
+  [/office|daftar|duftar/i, "Office Furniture"],
+  [/(?:marriage|merriage|merrage|wedding|shaadi|shadi|banquet)\s*hall|marquee/i, "Marriage Hall Furniture"],
+  [/restaurant|resturant|restrurant|cafe|dhaba/i, "Restaurant Furniture"],
   [/bridal|shadi|shaadi|jahez/i, "Bridal Sets"],
   [/sofa|couch/i, "Sofa"],
   [/bed|palang/i, "Bed"],

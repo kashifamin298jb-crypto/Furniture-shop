@@ -19,7 +19,11 @@ const productSchema = new mongoose.Schema(
     category: {
       type: String,
       required: [true, "Category zaroori hai"],
-      enum: ["Sofa", "Bed", "Table", "Chair", "Wardrobe","Bridal Sets", "Other"],
+      enum: [
+        "Sofa", "Bed", "Table", "Chair", "Wardrobe", "Bridal Sets",
+        "School Furniture", "Office Furniture", "Marriage Hall Furniture",
+        "Restaurant Furniture", "Other",
+      ],
     },
     images: {
       type: [String],

@@ -1,3 +1,4 @@
+import { featuredCategories } from "../categories";
 import HeroSlider from "../components/HeroSlider";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -19,15 +20,6 @@ export default function Home() {
       .catch((err) => console.error(err))
       .finally(() => setLoading(false));
   }, [page]);
-
-  const categories = [
-    { name: "Sofa", icon: "🛋️" },
-    { name: "Bed", icon: "🛏️" },
-    { name: "Table", icon: "🪑" },
-    { name: "Chair", icon: "💺" },
-    { name: "Wardrobe", icon: "🚪" },
-    { name: "Bridal Sets", icon: "💍" },
-  ];
 
   return (
     <div>
@@ -71,15 +63,15 @@ export default function Home() {
           <h2 className="font-heading text-3xl md:text-4xl text-center mb-12">
             Shop by <span className="text-accent">Category</span>
           </h2>
-          <div className="grid grid-cols-3 md:grid-cols-6 gap-4">
-            {categories.map((cat) => (
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+            {featuredCategories.map((cat) => (
               <Link
                 key={cat.name}
-                to={`/shop?category=${cat.name}`}
+                to={`/shop?category=${encodeURIComponent(cat.name)}`}
                 className="bg-white rounded-xl p-4 text-center hover:shadow-lg transition group"
               >
                 <div className="text-4xl mb-2 group-hover:scale-110 transition">{cat.icon}</div>
-                <p className="text-sm font-medium">{cat.name}</p>
+                <p className="text-sm font-medium text-balance">{cat.name}</p>
               </Link>
             ))}
           </div>

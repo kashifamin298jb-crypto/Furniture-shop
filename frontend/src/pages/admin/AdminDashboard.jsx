@@ -1,3 +1,4 @@
+import { categories } from "../../categories";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../../api/axios";
@@ -8,9 +9,17 @@ export default function AdminDashboard() {
   const [loading, setLoading] = useState(true);
   const [editingProduct, setEditingProduct] = useState(null);
 
+  const [category, setCategory] = useState("");
+  const visibleProducts = category ? products.filter(p => p.category === category) : products;
+
   const fetchProducts = async () => {
     const res = await api.get("/products?limit=100");
-    setProducts(res.data.products || []);
+    const all = res.data.products || [];
+    for (let page = 2; page <= res.data.totalPages; page++) {
+      const { data } = await api.get("/products", { params: { limit: 100, page } });
+      all.push(...data.products);
+    }
+    setProducts(all);
     setLoading(false);
   };
 
@@ -79,12 +88,18 @@ export default function AdminDashboard() {
 
         {/* Products Table */}
         <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-          <div className="p-6 border-b border-gray-100">
-            <h2 className="font-heading text-xl">Products ({products.length})</h2>
+          <div className="flex flex-wrap items-center justify-between gap-3 p-6 border-b border-gray-100">
+            <h2 className="font-heading text-xl">Products ({visibleProducts.length})</h2>
+            <select aria-label="Filter products by category" value={category}
+              onChange={e => setCategory(e.target.value)}
+              className="max-w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+              <option value="">All categories</option>
+              {categories.map(name => <option key={name}>{name}</option>)}
+            </select>
           </div>
           {loading ? (
             <p className="p-6 text-gray-500">Loading...</p>
-          ) : products.length === 0 ? (
+          ) : visibleProducts.length === 0 ? (
             <p className="p-6 text-gray-500">Koi product nahi hai.</p>
           ) : (
             <div className="overflow-x-auto">
@@ -100,7 +115,7 @@ export default function AdminDashboard() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
-                  {products.map((p) => (
+                  {visibleProducts.map((p) => (
                     <tr key={p._id} className="hover:bg-gray-50">
                       <td className="px-6 py-4">
                         {p.images?.[0] ? (

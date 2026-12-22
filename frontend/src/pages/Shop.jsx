@@ -1,3 +1,4 @@
+import { categories } from "../categories";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import api from "../api/axios";
@@ -5,32 +6,37 @@ import api from "../api/axios";
 export default function Shop() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const category = searchParams.get("category") || "";
-  const [selectedCategory, setSelectedCategory] = useState(category);
-
-  const categories = ["Sofa", "Bed", "Table", "Chair", "Wardrobe", "Other"];
+  const selectedCategory = searchParams.get("category") || "";
+  const page = Math.max(1, parseInt(searchParams.get("page"), 10) || 1);
+  const setPage = (value) => setSearchParams({
+    ...(selectedCategory && { category: selectedCategory }),
+    page: String(value),
+  });
 
   useEffect(() => {
     setLoading(true);
-    api.get(`/products?page=${page}&limit=8&category=${selectedCategory}`)
+    const controller = new AbortController();
+    api.get("/products", {
+      params: { page, limit: 8, category: selectedCategory },
+      signal: controller.signal,
+    })
       .then((res) => {
         setProducts(res.data.products || []);
         setTotalPages(res.data.totalPages || 1);
       })
       .catch((err) => {
+        if (controller.signal.aborted) return;
         console.error(err);
         setProducts([]);
       })
-      .finally(() => setLoading(false));
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    return () => controller.abort();
   }, [page, selectedCategory]);
 
   const handleCategory = (cat) => {
-    setSelectedCategory(cat);
-    setPage(1);
     if (cat) setSearchParams({ category: cat });
     else setSearchParams({});
   };

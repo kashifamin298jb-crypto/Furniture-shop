@@ -1,3 +1,4 @@
+import { categories } from "../../categories";
 import { useState, useEffect } from "react";
 import api from "../../api/axios";
 
@@ -157,13 +158,7 @@ export default function AdminProductForm({ editingProduct, onSaved, onCancel }) 
             onChange={handleChange}
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent"
           >
-            <option>Sofa</option>
-            <option>Bed</option>
-            <option>Table</option>
-            <option>Chair</option>
-            <option>Wardrobe</option>
-            <option>Bridal Sets</option>   {/* ← yeh add hua */}
-            <option>Other</option>
+            {categories.map(category => <option key={category}>{category}</option>)}
           </select>
         </div>
 
