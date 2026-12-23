@@ -59,7 +59,7 @@ export default function AdminDashboard() {
           </Link>
         </div>
 
-        {/* Stats Cards */}
+        <HeroManager />
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
           <div className="bg-white rounded-xl p-6 shadow-sm">
             <p className="text-gray-500 text-sm">Total Products</p>
@@ -170,4 +170,39 @@ export default function AdminDashboard() {
       </div>
     </div>
   );
+}
+function HeroManager() {
+  const [slides, setSlides] = useState([]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    api.get("/products/slides").then(({data}) => setSlides(data)).catch(() => setError("Could not load slides."));
+  }, []);
+  async function change(file, id) {
+    setBusy(true);
+    setError("");
+    try {
+      if (file) {
+        const form = new FormData();
+        form.append("image", file);
+        const {data} = await api.post("/products/slides", form);
+        setSlides(old => [data, ...old]);
+      } else {
+        await api.delete("/products/slides/" + id);
+        setSlides(old => old.filter(s => s._id !== id));
+      }
+    } catch { setError("Could not update gallery. Please try again."); }
+    finally { setBusy(false); }
+  }
+  return <section className="bg-white p-6 mb-8 rounded-xl space-y-3">
+    <h2 className="font-heading text-2xl">Home hero gallery</h2>
+    <p className="text-sm text-gray-600">Newest image appears first. Remove all uploads to restore the default gallery.</p>
+    <input aria-label="Upload hero image" type="file" accept="image/jpeg,image/png,image/webp" disabled={busy}
+      onChange={e => { const file = e.target.files[0]; if(file) change(file); e.target.value = ""; }}/>
+    <p role="status">{busy ? "Updating…" : error}</p>
+    <div className="flex flex-wrap gap-4">{slides.map(s => <div key={s._id}>
+      <img src={s.url} alt="Hero preview" className="w-36 h-24 object-cover rounded-xl"/>
+      <button disabled={busy} className="text-red-700" onClick={() => change(null,s._id)}>Remove</button>
+    </div>)}</div>
+  </section>;
 }

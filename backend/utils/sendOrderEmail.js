@@ -146,6 +146,7 @@ async function sendContactMessage({ name, email, message }) {
     console.log("✅ Contact message email sent");
   } catch (err) {
     console.error("❌ Contact email failed:", err.message);
+    throw new Error("Message send nahi hua. Dobara koshish karein.");
   }
 }
 module.exports = { sendOrderNotificationToAdmin, sendOrderConfirmationToCustomer };

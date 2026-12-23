@@ -1,12 +1,9 @@
 import { categories } from "../categories";
-import { useEffect, useState } from "react";
+
 import { Link, useSearchParams } from "react-router-dom";
-import api from "../api/axios";
+import { thumbnail, useProducts } from "../api/useProducts";
 
 export default function Shop() {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [totalPages, setTotalPages] = useState(1);
   const [searchParams, setSearchParams] = useSearchParams();
 
   const selectedCategory = searchParams.get("category") || "";
@@ -16,25 +13,7 @@ export default function Shop() {
     page: String(value),
   });
 
-  useEffect(() => {
-    setLoading(true);
-    const controller = new AbortController();
-    api.get("/products", {
-      params: { page, limit: 8, category: selectedCategory },
-      signal: controller.signal,
-    })
-      .then((res) => {
-        setProducts(res.data.products || []);
-        setTotalPages(res.data.totalPages || 1);
-      })
-      .catch((err) => {
-        if (controller.signal.aborted) return;
-        console.error(err);
-        setProducts([]);
-      })
-      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
-    return () => controller.abort();
-  }, [page, selectedCategory]);
+  const {products, loading, totalPages, error} = useProducts({page, category:selectedCategory});
 
   const handleCategory = (cat) => {
     if (cat) setSearchParams({ category: cat });
@@ -79,9 +58,9 @@ export default function Shop() {
 
         {/* Products */}
         {loading ? (
-          <p className="text-center py-20">Loading...</p>
+          <div aria-label="Loading products" role="status" className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">{[1,2,3,4].map(i => <div key={i} className="h-72 rounded-xl bg-stone-200 motion-safe:animate-pulse"/>)}</div>
         ) : products.length === 0 ? (
-          <p className="text-center py-20 text-gray-500">Koi product nahi hai.</p>
+          <p className="text-center py-20 text-gray-500">{error ? "Could not load products. Please refresh." : "No products here yet."}</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {products.map((p) => (
@@ -93,7 +72,7 @@ export default function Shop() {
                 <div className="overflow-hidden">
                   {p.images?.[0] ? (
                     <img
-                      src={p.images[0]}
+                      src={thumbnail(p.images[0])} loading="lazy" decoding="async"
                       alt={p.name}
                       className="w-full h-56 object-cover group-hover:scale-105 transition duration-500"
                     />

@@ -19,6 +19,7 @@ exports.getProducts = async (req, res) => {
 
     // Category filter (agar query mein category aaye)
     const filter = {};
+    if (req.query.trending === "true") filter.trending = true;
     if (req.query.category) {
       filter.category = req.query.category;
     }
@@ -29,7 +30,7 @@ exports.getProducts = async (req, res) => {
     }
 
     const [products, total] = await Promise.all([
-      Product.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit),
+      Product.find(filter).sort({ createdAt: -1, _id: -1 }).skip(skip).limit(limit).lean(),
       Product.countDocuments(filter),
     ]);
 

@@ -4,7 +4,7 @@ import api from "../../api/axios";
 
 export default function AdminProductForm({ editingProduct, onSaved, onCancel }) {
   const [form, setForm] = useState({
-    name: "",
+    name: "", trending: false,
     description: "",
     price: "",
     category: "Sofa",
@@ -20,7 +20,7 @@ export default function AdminProductForm({ editingProduct, onSaved, onCancel }) 
   useEffect(() => {
     if (editingProduct) {
       setForm({
-        name: editingProduct.name,
+        name: editingProduct.name, trending: !!editingProduct.trending,
         description: editingProduct.description,
         price: editingProduct.price,
         category: editingProduct.category,
@@ -31,7 +31,7 @@ export default function AdminProductForm({ editingProduct, onSaved, onCancel }) 
       setImageUrls(editingProduct.images || []);
     } else {
       setForm({
-        name: "",
+        name: "", trending: false,
         description: "",
         price: "",
         category: "Sofa",
@@ -103,6 +103,9 @@ export default function AdminProductForm({ editingProduct, onSaved, onCancel }) 
       </h2>
 
       <form onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-4">
+        <label className="md:col-span-2 bg-cream rounded-xl p-4">
+          <input type="checkbox" checked={form.trending} onChange={e => setForm({...form, trending:e.target.checked})}/> Show on Home · New Arrivals / Trending Products
+        </label>
         <div className="md:col-span-2">
           <label className="block text-sm font-medium mb-1">Name</label>
           <input

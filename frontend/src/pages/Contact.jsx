@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import api from "../api/axios";
 import { showToast } from "../components/Toast";
 
 export default function Contact() {
+  const success = useRef(null);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [sending, setSending] = useState(false);
 
@@ -11,7 +12,7 @@ export default function Contact() {
     setSending(true);
     try {
       await api.post("/contact", form);
-      showToast("Message bhej diya gaya! Hum jald contact karenge.", "success");
+      success.current.showModal();
       setForm({ name: "", email: "", message: "" });
     } catch (err) {
       showToast(err.response?.data?.error || "Message send nahi hua", "error");
@@ -22,7 +23,12 @@ export default function Contact() {
 
   return (
     <div className="bg-cream min-h-screen">
-      {/* Hero */}
+      <dialog ref={success} aria-labelledby="sent" className="m-auto max-w-sm rounded-3xl p-8 text-center shadow-xl backdrop:bg-black/50">
+        <div className="mx-auto size-16 rounded-full bg-emerald-100 text-emerald-800 text-3xl grid place-items-center">✓</div>
+        <h2 id="sent" className="font-heading text-3xl my-4">Shukriya!</h2>
+        <p>Aap ka message forward ho gaya hai. Hamari team bohat jald aap se rabta karegi.</p>
+        <form method="dialog"><button className="mt-6 rounded-full px-8 py-3 bg-primary text-white">Theek hai</button></form>
+      </dialog>
       <section className="bg-primary text-white py-20">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <p className="text-accent uppercase tracking-widest text-sm mb-4">Get in Touch</p>

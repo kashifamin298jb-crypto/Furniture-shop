@@ -25,6 +25,7 @@ const productSchema = new mongoose.Schema(
         "Restaurant Furniture", "Other",
       ],
     },
+    trending: { type: Boolean, default: false },
     images: {
       type: [String],
       default: [],

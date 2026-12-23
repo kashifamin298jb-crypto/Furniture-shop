@@ -1,25 +1,13 @@
 import { featuredCategories } from "../categories";
 import HeroSlider from "../components/HeroSlider";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import api from "../api/axios";
+import { thumbnail, useProducts } from "../api/useProducts";
 
 export default function Home() {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
 
-  useEffect(() => {
-    setLoading(true);
-    api.get(`/products?page=${page}&limit=8`)
-      .then((res) => {
-        setProducts(res.data.products);
-        setTotalPages(res.data.totalPages);
-      })
-      .catch((err) => console.error(err))
-      .finally(() => setLoading(false));
-  }, [page]);
+  const {products, loading, totalPages, error} = useProducts({page, trending:true});
 
   return (
     <div>
@@ -94,9 +82,9 @@ export default function Home() {
           </div>
 
           {loading ? (
-            <p className="text-center py-10">Loading...</p>
+            <div aria-label="Loading products" role="status" className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">{[1,2,3,4].map(i => <div key={i} className="h-72 rounded-xl bg-stone-200 motion-safe:animate-pulse"/>)}</div>
           ) : products.length === 0 ? (
-            <p className="text-center py-10 text-gray-500">Koi product nahi hai.</p>
+            <p className="text-center py-10 text-gray-500">{error ? "Could not load products. Please refresh." : "No products here yet."}</p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {products.map((p) => (
@@ -108,7 +96,7 @@ export default function Home() {
                   <div className="overflow-hidden">
                     {p.images?.[0] ? (
                       <img
-                        src={p.images[0]}
+                        src={thumbnail(p.images[0])} loading="lazy" decoding="async"
                         alt={p.name}
                         className="w-full h-56 object-cover group-hover:scale-105 transition duration-500"
                       />
@@ -168,8 +156,8 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { icon: "🚚", title: "Free Delivery", desc: "Free shipping on orders above Rs. 10,000" },
-              { icon: "🛡️", title: "2-Year Warranty", desc: "Quality guaranteed on all products" },
+              { icon: "🚚", title: "Fast Delivery", desc: "Contact us for timings and delivery charges" },
+              { icon: "🛡️", title: "Product Warranty", desc: "Ask about coverage for your selected piece" },
               { icon: "💳", title: "Easy Payments", desc: "COD, JazzCash, EasyPaisa accepted" },
             ].map((f, i) => (
               <div key={i} className="bg-white rounded-xl p-6 text-center shadow-sm">
@@ -182,7 +170,32 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA BANNER */}
+      <section className="bg-white py-20 px-5">
+        <div className="max-w-6xl mx-auto">
+          <p className="text-center uppercase tracking-[.25em] text-sm text-stone-600">Across Pakistan</p>
+          <h2 className="font-heading text-center text-4xl mt-3">Customer <span className="text-accent">Reviews</span></h2>
+          <p className="text-center text-sm text-stone-500 mt-3 mb-10">Sample reviews for preview only</p>
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {[
+              ["Muhammad Majeed","Wah Cantt","The sofa fits our living room beautifully, even with the extra chairs."],
+              ["Mian Yasin","Lahore","Table ki finishing bohat achi hai. Lakri ka natural rang bilkul meri pasand ka hai."],
+              ["Ahsan","Gujranwala","The desk has room for both my screens and still feels compact."],
+              ["Mian Waqas","Faisalabad","Almari mein kaafi jagah hai aur darwazay araam se khultay hain."],
+              ["Sonu","Karachi","The dining chairs are comfortable enough for long family dinners."],
+              ["Muhammad Moaz","Nowshera","Bed ka design saada aur khoobsurat hai. Kamra khula khula lagta hai."],
+            ].map(([name,city,quote],i) => (
+              <figure key={name} className={`rounded-2xl p-7 flex flex-col gap-5 ${i===1||i===5 ? "bg-primary text-white":"bg-cream"}`}>
+                <span aria-hidden="true" className="font-heading text-accent text-6xl h-7">“</span>
+                <blockquote className="flex-1 leading-relaxed">{quote}</blockquote>
+                <figcaption className="flex gap-3 items-center border-t border-accent/30 pt-5">
+                  <span className="rounded-full size-11 grid place-items-center bg-accent text-primary">{name.split(" ").map(word=>word[0]).join("")}</span>
+                  <div><strong>{name}</strong><p className="text-sm opacity-75">{city}</p></div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
       <section className="py-16 bg-primary text-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h2 className="font-heading text-3xl md:text-4xl mb-4">

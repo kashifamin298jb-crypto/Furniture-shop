@@ -138,11 +138,11 @@ export default function ProductDetail() {
             <div className="grid grid-cols-3 gap-4 mt-8 pt-8 border-t border-gray-200">
               <div className="text-center">
                 <div className="text-2xl mb-1">🚚</div>
-                <p className="text-xs text-gray-500">Free Delivery</p>
+                <p className="text-xs text-gray-500">Fast Delivery</p>
               </div>
               <div className="text-center">
                 <div className="text-2xl mb-1">🛡️</div>
-                <p className="text-xs text-gray-500">2-Year Warranty</p>
+                <p className="text-xs text-gray-500">Product Warranty</p>
               </div>
               <div className="text-center">
                 <div className="text-2xl mb-1">💳</div>

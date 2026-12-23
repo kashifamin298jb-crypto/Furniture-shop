@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 
-const photos = [
+import api from "../api/axios";
+
+const defaults = [
   ["1600210492486-724fe5c67fb0", "Living room seating"],
   ["1555041469-a586c61ea9bc", "Green sofa"],
   ["1505693416388-ac5ce068fe85", "Bedroom furniture"],
@@ -10,6 +12,18 @@ const photos = [
 ];
 
 export default function HeroSlider() {
+  const [photos, setPhotos] = useState(defaults);
+  useEffect(() => {
+    let active = true;
+    api.get("/products/slides").then(({data}) => {
+      if (active && data.length) {
+        setIndex(0);
+        setAutomatic(false);
+        setPhotos(data.map(({url}) => [url, "Featured furniture"]));
+      }
+    }).catch(() => {});
+    return () => { active = false; };
+  }, []);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -17,13 +31,13 @@ export default function HeroSlider() {
   const [automatic, setAutomatic] = useState(false);
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || photos.length < 2) return;
     const timer = setTimeout(() => {
       setAutomatic(true);
       setIndex((current) => (current + 1) % photos.length);
     }, 10000);
     return () => clearTimeout(timer);
-  }, [index, paused]);
+  }, [index, paused, photos]);
 
   return (
     <div
@@ -36,7 +50,7 @@ export default function HeroSlider() {
         return (
           <img
             key={id}
-            src={`/hero/${id}.jpg`}
+            src={id.startsWith("http") ? id : `/hero/${id}.jpg`}
             alt={alt}
             aria-hidden={i !== index}
             fetchPriority={i === 0 ? "high" : "low"}

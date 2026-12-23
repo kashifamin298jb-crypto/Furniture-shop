@@ -101,7 +101,7 @@ export default function Cart() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-500">Delivery</span>
-                  <span className="text-green-600">Free</span>
+                  <span className="text-gray-600">Confirm with shop</span>
                 </div>
               </div>
               <hr className="my-4" />
