@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../api/axios";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
@@ -224,6 +224,15 @@ export default function Checkout() {
                 <span className="text-accent">Rs. {totalPrice}</span>
               </div>
 
+              <div className="mt-5 text-sm text-stone-600 leading-6">
+                <p>Our team confirms delivery charges and timing for your area. We review return requests for damaged or incorrect items.</p>
+                <div className="flex flex-wrap gap-x-3 underline">
+                  <Link target="_blank" to="/shipping-info">Shipping Info</Link>
+                  <Link target="_blank" to="/returns">Returns</Link>
+                  <Link target="_blank" to="/privacy-policy">Privacy Policy</Link>
+                  <Link target="_blank" to="/terms-of-service">Terms of Service</Link>
+                </div>
+              </div>
               {error && <p className="text-red-500 text-sm mt-4">{error}</p>}
 
               <button

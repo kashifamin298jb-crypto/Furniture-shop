@@ -1,3 +1,4 @@
+import { serviceLinks, policyLinks } from "../pages/help/links";
 import { Link } from "react-router-dom";
 
 export default function Footer() {
@@ -36,10 +37,9 @@ export default function Footer() {
           <div>
             <h4 className="font-heading text-lg mb-4 text-accent">Customer Service</h4>
             <ul className="space-y-2 text-sm text-gray-400">
-              <li><a href="#" className="hover:text-accent transition">Shipping Info</a></li>
-              <li><a href="#" className="hover:text-accent transition">Returns</a></li>
-              <li><a href="#" className="hover:text-accent transition">FAQs</a></li>
-              <li><a href="#" className="hover:text-accent transition">Track Order</a></li>
+              {serviceLinks.map(([slug,label]) => (
+                <li key={slug}><Link to={"/"+slug} className="hover:text-accent transition">{label}</Link></li>
+              ))}
             </ul>
           </div>
 
@@ -69,8 +69,9 @@ export default function Footer() {
         <div className="border-t border-gray-700 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
           <p>© 2026 FurnitureShop. All rights reserved.</p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-accent transition">Privacy Policy</a>
-            <a href="#" className="hover:text-accent transition">Terms of Service</a>
+            {policyLinks.map(([slug,label]) => (
+              <Link key={slug} to={"/"+slug} className="hover:text-accent transition">{label}</Link>
+            ))}
           </div>
         </div>
       </div>

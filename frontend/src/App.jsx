@@ -1,3 +1,5 @@
+import HelpPage from "./pages/help/HelpPage";
+import { helpLinks } from "./pages/help/links";
 import { Routes, Route } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import Navbar from "./components/Navbar";
@@ -28,6 +30,7 @@ function App() {
       <Toast />
       <CartDrawer />
       <Routes>
+        {helpLinks.map(([slug]) => <Route key={slug} path={"/"+slug} element={<HelpPage slug={slug} />} />)}
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />

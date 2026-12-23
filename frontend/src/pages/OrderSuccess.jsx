@@ -33,17 +33,14 @@ export default function OrderSuccess() {
         <p className="text-sm text-gray-500 mb-6">
           Hum aap ko order confirmation ke liye contact karenge.
         </p>
-        <p className="text-sm text-gray-500 mb-6">
-  Confirmation email aap ke email par bhej di gayi hai.
-</p>
-
         {order?.guestTrackingSaved && (
           <p className="mb-6 text-sm">
-            Isi browser mein chat khol kar “Track my order” dabayein.
+            Isi browser mein “Track Order” kholein.
             Browser data clear karne se guest tracking hat jayegi.
           </p>
         )}
 
+        <Link className="block mb-5 underline" to="/track-order">Track Order →</Link>
         <Link
           to="/"
           className="inline-block bg-primary text-white px-8 py-3 rounded-full font-medium hover:bg-primary-light transition"
