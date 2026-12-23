@@ -1,5 +1,6 @@
 import { classify } from "./faq.js";
 const categories = [
+  [/\b(kids?|children|child|baby|babies|toddlers?|bach+on?|bach+ay|bach+e)\b|بچوں|بچے|بچی|کڈز/i, "Kids Furniture"],
   [/school|skool|classroom|madrasa/i, "School Furniture"],
   [/office|daftar|duftar/i, "Office Furniture"],
   [/(?:marriage|merriage|merrage|wedding|shaadi|shadi|banquet)\s*hall|marquee/i, "Marriage Hall Furniture"],

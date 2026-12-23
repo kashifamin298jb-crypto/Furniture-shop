@@ -20,3 +20,9 @@ test("distinguish tracking, buying and support", () => {
     ["cash on delivery","payments"],["warranty","support"],["unrelated question","help"],
   ]) assert.equal(interpret(text).intent,intent,text);
 });
+
+test("kids furniture takes priority over generic furniture types", () => {
+  for (const query of ["kids beds", "children's chairs", "bachon ka table", "بچوں کا فرنیچر"]) {
+    assert.equal(interpret(query).category, "Kids Furniture");
+  }
+});

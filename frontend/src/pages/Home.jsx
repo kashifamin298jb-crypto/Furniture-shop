@@ -13,8 +13,8 @@ export default function Home() {
     <div>
       {/* HERO SECTION */}
       <section className="relative bg-primary text-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-32">
-          <div className="md:w-1/2 md:pr-10">
+        <div className="store-hero flex items-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+          <div className="w-full md:w-1/2 md:pr-10">
             <div>
               <p className="text-accent uppercase tracking-widest text-sm mb-4">
                 Premium Furniture Collection

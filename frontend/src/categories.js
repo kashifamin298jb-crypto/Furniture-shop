@@ -5,6 +5,7 @@ export const featuredCategories = [
   { name: "Chair", icon: "💺" },
   { name: "Wardrobe", icon: "🚪" },
   { name: "Bridal Sets", icon: "💍" },
+  { name: "Kids Furniture", icon: "🧸" },
   { name: "School Furniture", icon: "🏫" },
   { name: "Office Furniture", icon: "🏢" },
   { name: "Marriage Hall Furniture", icon: "💐" },

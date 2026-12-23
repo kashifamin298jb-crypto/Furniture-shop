@@ -11,6 +11,12 @@
   --color-cream: #faf8f5;
 }
 
+@layer components {
+  .store-hero {
+    @apply min-h-[26.75rem] md:min-h-[39.5rem];
+  }
+}
+
 @layer base {
   body {
     @apply font-body text-primary bg-cream;

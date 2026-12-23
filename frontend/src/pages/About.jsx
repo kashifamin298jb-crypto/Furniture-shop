@@ -15,15 +15,15 @@ export default function About() {
     <div className="bg-cream min-h-screen">
       {/* Hero */}
       <section className="bg-primary text-white">
-        <div className="relative mx-auto max-w-[1440px]">
-          <div className="relative aspect-video">
+        <div className="store-hero relative flex w-full items-end overflow-hidden">
+          <div className="absolute inset-0">
             {failed ? (
               <img className="size-full object-cover" src="/hero/1600210492486-724fe5c67fb0.jpg" alt="Living room furniture" />
             ) : (
               <>
                 <video ref={video} loop src="/workshop.mp4" muted playsInline autoPlay={!paused}
                   poster="/hero/1600210492486-724fe5c67fb0.jpg"
-                  className="size-full object-contain" aria-label="Cutting timber, welding metal and polishing wood"
+                  className="size-full object-cover object-center" aria-label="Cutting timber, welding metal and polishing wood"
                   onError={() => setFailed(true)} onPause={() => setPaused(true)} onPlay={() => setPaused(false)} />
                 <button className="absolute z-10 bottom-3 right-4 rounded-full bg-black/65 border border-white/50 px-4 py-2 text-xs cursor-pointer"
                   onClick={() => {
@@ -35,7 +35,7 @@ export default function About() {
               </>
             )}
           </div>
-          <div className="px-6 py-8 md:absolute md:inset-x-0 md:bottom-0 md:px-12 md:pb-10 md:pt-24 md:bg-gradient-to-t md:from-black/90 md:to-transparent">
+          <div className="relative w-full px-6 pt-24 pb-16 md:px-12 md:pb-10 bg-gradient-to-t from-black/90 to-transparent">
             <p className="text-accent uppercase tracking-[.25em] text-xs mb-2">Our Story</p>
             <h1 className="font-heading text-4xl lg:text-6xl mb-3">About Us</h1>
             <p className="text-white/90 max-w-lg">FurnitureShop is dedicated to bringing timeless elegance and comfort into every home.</p>

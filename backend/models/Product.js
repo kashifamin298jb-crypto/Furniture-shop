@@ -22,7 +22,7 @@ const productSchema = new mongoose.Schema(
       enum: [
         "Sofa", "Bed", "Table", "Chair", "Wardrobe", "Bridal Sets",
         "School Furniture", "Office Furniture", "Marriage Hall Furniture",
-        "Restaurant Furniture", "Other",
+        "Restaurant Furniture", "Kids Furniture", "Other",
       ],
     },
     trending: { type: Boolean, default: false },
