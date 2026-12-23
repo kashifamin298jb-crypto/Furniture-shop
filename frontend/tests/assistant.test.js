@@ -26,3 +26,15 @@ test("kids furniture takes priority over generic furniture types", () => {
     assert.equal(interpret(query).category, "Kids Furniture");
   }
 });
+
+test("home fittings work in English, Roman Urdu and Urdu", () => {
+  const queries = {
+    "Home Gate & Door": ["Home Gate & Door", "front doors", "darwaza dikhao", "گھر کا گیٹ"],
+    "Home Grill": ["window grills", "jali dikhao", "کھڑکی کی گرل"],
+    "Home Window": ["home windows", "khirki dikhao", "کھڑکی"],
+  };
+  for (const [category, examples] of Object.entries(queries)) {
+    for (const text of examples) assert.equal(interpret(text).category, category, text);
+  }
+  assert.equal(interpret("outdoor chairs").category, "Chair");
+});

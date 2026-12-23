@@ -1,5 +1,8 @@
 import { classify } from "./faq.js";
 const categories = [
+  [/\b(grilles?|grills?|jaali|jali|jangla|janglay)\b|گرل|جالی|جنگل[اہے]/i, "Home Grill"],
+  [/\b(gates?|doors?|darwa+[zj](?:a|ay|e))\b|گیٹ|درواز/i, "Home Gate & Door"],
+  [/\b(windows?|khirki|khidki|khirkiyan|khidkiyan)\b|کھڑک[یي]/i, "Home Window"],
   [/\b(kids?|children|child|baby|babies|toddlers?|bach+on?|bach+ay|bach+e)\b|بچوں|بچے|بچی|کڈز/i, "Kids Furniture"],
   [/school|skool|classroom|madrasa/i, "School Furniture"],
   [/office|daftar|duftar/i, "Office Furniture"],

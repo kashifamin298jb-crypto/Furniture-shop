@@ -112,7 +112,7 @@ function Chat({ user }) {
         const { data } = await api.get("/products", { params: { category, maxPrice, limit: 3, inStock: true } });
         const budget = maxPrice ? " · ≤ Rs. " + maxPrice.toLocaleString("en-US") : "";
         reply((data.products.length ? pick("In stock", "Available hain", "دستیاب مصنوعات") : pick("No matching items in stock.", "Is waqt koi match nahi mila.", "کوئی چیز نہیں ملی۔ واٹس ایپ پر رابطہ کریں۔")) + budget, {
-          products: data.products, path: category === "Bridal Sets" ? "/bridal-sets" : "/shop" + (category ? "?category=" + category : ""),
+          products: data.products, path: category === "Bridal Sets" ? "/bridal-sets" : "/shop" + (category ? "?category=" + encodeURIComponent(category) : ""),
           label: pick("Browse collection", "Collection dekhein", "کلیکشن دیکھیں"),
         });
       } else if (intent === "budget") {
