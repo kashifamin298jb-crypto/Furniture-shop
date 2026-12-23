@@ -1,3 +1,4 @@
+import AdminReturns from "./pages/admin/AdminReturns";
 import HelpPage from "./pages/help/HelpPage";
 import { helpLinks } from "./pages/help/links";
 import { Routes, Route } from "react-router-dom";
@@ -50,6 +51,7 @@ function App() {
             </ProtectedRoute>
           }
         />
+        <Route path="/admin/returns" element={<ProtectedRoute adminOnly><AdminReturns/></ProtectedRoute>} />
         <Route
           path="/admin/orders"
           element={

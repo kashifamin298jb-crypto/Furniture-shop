@@ -52,6 +52,7 @@ export default function AdminDashboard() {
             <p className="text-accent uppercase tracking-widest text-sm">Admin Panel</p>
             <h1 className="font-heading text-3xl md:text-4xl">Dashboard</h1>
           </div>
+          <ReturnNotifications />
           <Link
             to="/admin/orders"
             className="bg-primary text-white px-5 py-2 rounded-full text-sm hover:bg-primary-light transition"
@@ -205,4 +206,22 @@ function HeroManager() {
       <button disabled={busy} className="text-red-700" onClick={() => change(null,s._id)}>Remove</button>
     </div>)}</div>
   </section>;
+}
+
+function ReturnNotifications() {
+  const [pending,setPending] = useState(null);
+  useEffect(()=>{
+    const controller = new AbortController();
+    function check() {
+      api.get("/returns/pending",{signal:controller.signal})
+        .then(({data})=>setPending(data.count))
+        .catch(()=>setPending(null));
+    }
+    check();
+    const timer = setInterval(check,60000);
+    return ()=>{ clearInterval(timer); controller.abort(); };
+  },[]);
+  return <Link to="/admin/returns" className="rounded-full px-5 py-2 text-sm bg-accent text-primary">
+    Return Management <span aria-live="polite">{pending !== null && "· "+pending+" pending"}</span>
+  </Link>;
 }

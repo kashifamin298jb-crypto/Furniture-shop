@@ -25,7 +25,7 @@ export default function Request({shipping}) {
     setInvalid(false);
   }
   return <form onSubmit={send} className="bg-cream rounded-2xl p-5 sm:p-7 mt-8 space-y-4 text-sm">
-    <h2 className="text-2xl font-heading">{shipping ? "Ask for a delivery quote" : "Request a return review"}</h2>
+    <h2 className="text-2xl font-heading">{shipping ? "Ask for a delivery quote" : "WhatsApp enquiry"}</h2>
     {!shipping && <label className="block">Order number, if available
       <input className={field} maxLength={25} value={order} onChange={e=>setOrder(e.target.value)}/></label>}
     <label className="block">Furniture and quantity
@@ -35,6 +35,7 @@ export default function Request({shipping}) {
     <label className="block">{shipping ? "Floor, lift or access notes (optional)" : "What happened and when?"}
       <textarea className={field} required={!shipping} rows={3} maxLength={500} value={issue} onChange={e=>setIssue(e.target.value)}/></label>
     {invalid && <p role="alert">Please fill in the required details.</p>}
+    {!shipping && <p>WhatsApp enquiries are handled separately. Use the form above for online tracking.</p>}
     <p>Review the draft in WhatsApp, attach photos if needed and tap Send.</p>
     <button className="rounded-full px-5 py-3 bg-emerald-900 text-white">Continue on WhatsApp ↗</button>
   </form>;

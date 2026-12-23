@@ -1,3 +1,4 @@
+import ReturnForm from "./ReturnForm";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { information } from "./content";
@@ -31,7 +32,12 @@ export default function HelpPage({slug}) {
             <p className="text-stone-600">{body}</p>
           </section>
         ))}
-        {(slug === "shipping-info" || slug === "returns") && <Request shipping={slug === "shipping-info"}/>}
+        {slug === "returns" && <ReturnForm/>}
+        {slug === "returns" && <details className="mt-6 border-t border-stone-200 pt-5">
+          <summary className="cursor-pointer text-emerald-900 font-semibold">Prefer WhatsApp or missing your receipt?</summary>
+          <Request shipping={false}/>
+        </details>}
+        {slug === "shipping-info" && <Request shipping/>}
         {slug === "faqs" && <Questions/>}
         {slug === "track-order" && <TrackOrder/>}
       </div>

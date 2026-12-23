@@ -15,7 +15,7 @@ export default function Login() {
     setError("");
     try {
       await login(email, password);
-      navigate(state?.from === "/track-order" ? "/track-order" : "/");
+      navigate(["/track-order","/returns"].includes(state?.from) ? state.from : "/");
     } catch (err) {
       setError(err.response?.data?.error || "Login failed");
     }

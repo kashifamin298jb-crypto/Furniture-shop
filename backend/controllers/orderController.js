@@ -1,5 +1,6 @@
-const { randomBytes, createHash } = require("node:crypto");
-const trackingHash = token => createHash("sha256").update(token).digest("hex");
+const { randomBytes } = require("node:crypto");
+const { trackingHash, guestFilter } = require("../utils/receipts");
+const ReturnRequest = require("../models/ReturnRequest");
 const Order = require("../models/Order");
 const Product = require("../models/Product");
 const { sendOrderNotificationToAdmin, sendOrderConfirmationToCustomer } = require("../utils/sendOrderEmail");
@@ -66,19 +67,28 @@ await sendOrderConfirmationToCustomer(order);
   }
 };
 
+async function withReturns(orders) {
+  if (!orders.length) return [];
+  const requests = await ReturnRequest.find({order: {$in: orders.map(o => o._id)}})
+    .select("order status response createdAt reviewedAt").sort({createdAt: -1}).lean();
+  const byOrder = new Map();
+  for (const request of requests) {
+    const key = String(request.order);
+    if (!byOrder.has(key)) byOrder.set(key, []);
+    byOrder.get(key).push(request);
+  }
+  return orders.map(order => ({...order, returns: byOrder.get(String(order._id)) || []}));
+}
+
 // Guest receipts grant access to status only. Never look up by short order ID.
 exports.guestStatus = async (req, res) => {
   res.set("Cache-Control", "no-store");
-  const tokens = req.body?.tokens;
-  if (!Array.isArray(tokens) || !tokens.length || tokens.length > 20 ||
-      !tokens.every(t => typeof t === "string" && /^[a-f0-9]{64}$/.test(t))) {
-    return res.status(400).json({ error: "Invalid receipts" });
-  }
+  const filter = guestFilter(req.body?.tokens);
+  if (!filter) return res.status(400).json({ error: "Invalid receipts" });
   try {
-    const orders = await Order.find({
-      user: null, trackingHash: { $in: tokens.map(trackingHash) },
-    }).select("orderStatus paymentStatus createdAt").sort({ createdAt: -1 });
-    res.json(orders);
+    const orders = await Order.find(filter).select("orderStatus paymentStatus createdAt")
+      .sort({ createdAt: -1 }).lean();
+    res.json(await withReturns(orders));
   } catch {
     res.status(500).json({ error: "Status unavailable" });
   }
@@ -87,8 +97,9 @@ exports.guestStatus = async (req, res) => {
 // MY ORDERS (logged-in user ke apne orders)
 exports.getMyOrders = async (req, res) => {
   try {
-    const orders = await Order.find({ user: req.user._id }).sort({ createdAt: -1 });
-    res.json(orders);
+    res.set("Cache-Control", "no-store");
+    const orders = await Order.find({ user: req.user._id }).sort({ createdAt: -1 }).lean();
+    res.json(await withReturns(orders));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

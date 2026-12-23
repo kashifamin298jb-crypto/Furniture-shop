@@ -1,17 +1,12 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
-import api from "../../api/axios";
-
-function guestOrders(signal) {
-  const saved = JSON.parse(localStorage.getItem("guestReceipts") || "[]");
-  const tokens = saved.filter(value => typeof value === "string" && /^[a-f0-9]{64}$/.test(value)).slice(0, 20);
-  return tokens.length ? api.post("/orders/guest-status", { tokens }, {signal}) : {data: []};
-}
+import { loadOrders } from "./orderAccess";
 
 export default function TrackOrder() {
   const {user, loading} = useAuth();
-  const [source, setSource] = useState(null);
+  const [params] = useSearchParams();
+  const [source, setSource] = useState(params.get("source"));
   const guest = !user || source === "guest";
   if (loading) return null;
   return <>
@@ -38,7 +33,7 @@ function History({guest}) {
     const {signal} = controller;
     async function load() {
       try {
-        const {data} = await (guest ? guestOrders(signal) : api.get("/orders/my", {signal}));
+        const {data} = await loadOrders(guest,signal);
         if (signal.aborted) return;
         setOrders(data);
         setStatus("ready");
@@ -79,7 +74,15 @@ function History({guest}) {
             <li key={step} aria-current={step === order.orderStatus ? "step" : undefined}
               className={`border-t-4 pt-2 aria-current:font-bold ${i<=steps.indexOf(order.orderStatus) ? "border-accent" : "border-stone-200 text-stone-500"}`}>{step}</li>)}</ol>}
         <p className="text-sm">Payment · {order.paymentStatus}</p>
-        <Link className="underline text-sm" to={"/returns?order="+order._id.slice(-6)}>Report a problem</Link>
+        {order.returns?.map(request => (
+          <section key={request._id} className="rounded-xl bg-cream p-4 text-sm break-words">
+            <h3 className="font-semibold">Return #{request._id.slice(-8)} · {request.status}</h3>
+            <p className="whitespace-pre-line">{request.response || "The shop is reviewing your request."}</p>
+            {request.status === "Approved" && <p>Approval does not confirm a payment. Contact the shop for arrangements.</p>}
+          </section>
+        ))}
+        {order.orderStatus !== "Cancelled" && !order.returns?.some(r=>r.status==="Pending") &&
+          <Link className="underline text-sm" to={`/returns?order=${order._id.slice(-6)}&source=${guest ? "guest":"account"}`} state={{orderId:order._id}}>Report a problem</Link>}
       </article>
     ))}
     {!guest && <Link className="inline-block underline" to="/my-orders">View items and totals →</Link>}

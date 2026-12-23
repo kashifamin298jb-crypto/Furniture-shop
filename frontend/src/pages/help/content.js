@@ -19,9 +19,9 @@ export const information = {
   ],
   "privacy-policy": [
     ["Information you provide",
-      "FurnitureShop in Gojra uses your name, phone, email and address to manage your account, confirm orders, arrange delivery and answer enquiries. We record the items ordered, prices, payment method, payment status and order history. A guest order also needs delivery details."],
+      "FurnitureShop in Gojra uses your name, phone, email and address to manage your account, confirm orders, arrange delivery and answer enquiries. We record the items ordered, prices, payment method, payment status and order history. For returns, we store the issue, any photos you submit and the review decision with your order. Shop administrators can view these photos. We email updates to the checkout address."],
     ["On your device",
-      "This site uses local storage for your cart, sign-in details and up to 20 guest tracking receipts. Anyone using the same browser may see guest order statuses. Sign out on shared devices. Clearing site data removes local receipts and cart contents, but does not delete shop records."],
+      "This site uses local storage for your cart, sign-in details and up to 20 guest tracking receipts. Anyone using the same browser may see guest order and return statuses, including the shop’s reply. Sign out on shared devices. Clearing site data removes local receipts and cart contents, but does not delete shop records."],
     ["Services involved",
       "Hosting, database and email services process site requests, orders and support messages. Delivery arrangements may require your name, phone and address. Product images and fonts load from external providers. WhatsApp opens separately. Voice input may send audio to your browser’s speech service. You can type instead."],
     ["Questions about your records",

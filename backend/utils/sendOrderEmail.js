@@ -149,10 +149,42 @@ async function sendContactMessage({ name, email, message }) {
     throw new Error("Message send nahi hua. Dobara koshish karein.");
   }
 }
-module.exports = { sendOrderNotificationToAdmin, sendOrderConfirmationToCustomer };
+async function sendReturnEmails(request, order) {
+  const ref = String(request._id).slice(-8);
+  const orderRef = String(order._id).slice(-6);
+  const pending = request.status === "Pending";
+  const summary = [
+    "FurnitureShop · Return #" + ref + " for order #" + orderRef,
+    "Status: " + request.status,
+    pending ? "Your request has been received for review." : request.response,
+    "Please confirm collection and payment arrangements with the shop before sending furniture back.",
+    "Questions? Call 0307 5403101.",
+  ].join("\n\n");
+  const site = (process.env.STOREFRONT_URL || "https://furniture-shop-298.vercel.app").replace(/\/$/, "");
+  async function send(to, text) {
+    if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(to || "")) return false;
+    try {
+      const result = await transporter.sendMail({
+        from: `"FurnitureShop" <${process.env.SMTP_USER}>`,
+        to, subject: "Return #" + ref + " · " + request.status, text,
+      });
+      return !!result.accepted?.length;
+    } catch (error) {
+      console.error("Return notification failed", ref, error.code);
+      return false;
+    }
+  }
+  const [admin, customer] = await Promise.all([
+    send(process.env.ADMIN_EMAIL, "Order #" + orderRef + " · " + request.status +
+      "\n\nReview this request in Return Management:\n" + site + "/admin/returns"),
+    send(order.shippingAddress?.email || order.guestEmail, summary + "\n\n" + site + "/track-order"),
+  ]);
+  return {admin, customer};
+}
 
 module.exports = {
   sendOrderNotificationToAdmin,
   sendOrderConfirmationToCustomer,
   sendContactMessage,
+  sendReturnEmails,
 };
