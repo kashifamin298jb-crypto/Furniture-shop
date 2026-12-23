@@ -1,3 +1,4 @@
+import ImagePicker from "./ImagePicker";
 import { categories } from "../../categories";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -197,8 +198,7 @@ function HeroManager() {
   return <section className="bg-white p-6 mb-8 rounded-xl space-y-3">
     <h2 className="font-heading text-2xl">Home hero gallery</h2>
     <p className="text-sm text-gray-600">Newest image appears first. Remove all uploads to restore the default gallery.</p>
-    <input aria-label="Upload hero image" type="file" accept="image/jpeg,image/png,image/webp" disabled={busy}
-      onChange={e => { const file = e.target.files[0]; if(file) change(file); e.target.value = ""; }}/>
+    <ImagePicker disabled={busy} onSelect={([file]) => change(file)} />
     <p role="status">{busy ? "Updating…" : error}</p>
     <div className="flex flex-wrap gap-4">{slides.map(s => <div key={s._id}>
       <img src={s.url} alt="Hero preview" className="w-36 h-24 object-cover rounded-xl"/>

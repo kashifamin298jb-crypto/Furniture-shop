@@ -14,25 +14,32 @@ export default function About() {
   return (
     <div className="bg-cream min-h-screen">
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-primary text-white py-32">
-        {!failed && <>
-          <video ref={video} loop src="/workshop.mp4"
-            muted playsInline autoPlay={!paused} poster="/hero/1600210492486-724fe5c67fb0.jpg"
-            className="absolute inset-0 size-full object-cover -z-20" aria-hidden="true"
-            onError={() => setFailed(true)} onPause={() => setPaused(true)} onPlay={() => setPaused(false)}/>
-          <div className="absolute inset-0 bg-black/60 -z-10"/>
-          <button className="absolute bottom-4 right-5 rounded-full border px-4 py-2 text-xs" onClick={() => {
-            if (paused) video.current.play().catch(() => setPaused(true));
-            else video.current.pause();
-            setPaused(!paused);
-          }}>{paused ? "Play video" : "Pause video"}</button>
-        </>}
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <p className="text-accent uppercase tracking-widest text-sm mb-4">Our Story</p>
-          <h1 className="font-heading text-4xl md:text-5xl mb-6">About Us</h1>
-          <p className="text-gray-300 text-lg max-w-2xl mx-auto">
-            FurnitureShop is dedicated to bringing timeless elegance and comfort into every home.
-          </p>
+      <section className="bg-primary text-white">
+        <div className="relative mx-auto max-w-[1440px]">
+          <div className="relative aspect-video">
+            {failed ? (
+              <img className="size-full object-cover" src="/hero/1600210492486-724fe5c67fb0.jpg" alt="Living room furniture" />
+            ) : (
+              <>
+                <video ref={video} loop src="/workshop.mp4" muted playsInline autoPlay={!paused}
+                  poster="/hero/1600210492486-724fe5c67fb0.jpg"
+                  className="size-full object-contain" aria-label="Cutting timber, welding metal and polishing wood"
+                  onError={() => setFailed(true)} onPause={() => setPaused(true)} onPlay={() => setPaused(false)} />
+                <button className="absolute z-10 bottom-3 right-4 rounded-full bg-black/65 border border-white/50 px-4 py-2 text-xs cursor-pointer"
+                  onClick={() => {
+                    if (paused) video.current.play().catch(() => setPaused(true));
+                    else video.current.pause();
+                  }}>
+                  {paused ? "▶ Play video" : "Ⅱ Pause video"}
+                </button>
+              </>
+            )}
+          </div>
+          <div className="px-6 py-8 md:absolute md:inset-x-0 md:bottom-0 md:px-12 md:pb-10 md:pt-24 md:bg-gradient-to-t md:from-black/90 md:to-transparent">
+            <p className="text-accent uppercase tracking-[.25em] text-xs mb-2">Our Story</p>
+            <h1 className="font-heading text-4xl lg:text-6xl mb-3">About Us</h1>
+            <p className="text-white/90 max-w-lg">FurnitureShop is dedicated to bringing timeless elegance and comfort into every home.</p>
+          </div>
         </div>
       </section>
 

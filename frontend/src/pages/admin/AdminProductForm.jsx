@@ -1,3 +1,4 @@
+import ImagePicker from "./ImagePicker";
 import { categories } from "../../categories";
 import { useState, useEffect } from "react";
 import api from "../../api/axios";
@@ -187,17 +188,11 @@ export default function AdminProductForm({ editingProduct, onSaved, onCancel }) 
 
         {/* Multiple Image Upload */}
         <div className="md:col-span-2">
-          <label className="block text-sm font-medium mb-1">
-            Images (multiple select kar sakte hain)
-          </label>
           <div className="flex items-center gap-3 flex-wrap">
-            <input
-              type="file"
-              accept="image/*"
-              multiple
-              onChange={(e) => setImageFiles(Array.from(e.target.files))}
-              className="text-sm"
-            />
+            <ImagePicker multiple disabled={uploading} onSelect={setImageFiles} />
+            {imageFiles.length > 0 && <span role="status" className="text-sm break-all">
+              {imageFiles.length === 1 ? imageFiles[0].name : imageFiles.length + " images selected"}
+            </span>}
             <button
               type="button"
               onClick={handleImageUpload}
@@ -206,7 +201,7 @@ export default function AdminProductForm({ editingProduct, onSaved, onCancel }) 
             >
               {uploading
                 ? "Uploading..."
-                : `Upload ${imageFiles.length || ""} Image(s)`}
+                : "Upload images"}
             </button>
           </div>
 
